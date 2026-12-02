@@ -45,7 +45,7 @@ You'll see all three in the dashboard.
 Open a terminal in the project folder and run:
 
 ```cmd
-mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 The first run downloads Maven (~10 MB) and all dependencies (~80 MB) — give it a couple of minutes. Subsequent runs start in a few seconds.
@@ -60,7 +60,7 @@ The first run downloads Maven (~10 MB) and all dependencies (~80 MB) — give it
 
 Once you see `Started UpiMeshApplication in X.XXX seconds`, open:
 
-**http://localhost:8080**
+**http://localhost:8081**
 
 You'll get a dark dashboard with everything you need to drive the demo.
 
@@ -71,7 +71,7 @@ You'll get a dark dashboard with everything you need to drive the demo.
 ### Run the tests
 
 ```cmd
-mvnw.cmd test
+.\mvnw.cmd test
 ```
 
 The interesting one is `IdempotencyConcurrencyTest` — it fires three threads delivering the same packet simultaneously and asserts that exactly one settles.
@@ -132,7 +132,7 @@ To really see idempotency in action, modify `MeshSimulatorService.java` to seed 
 
 To exercise the *concurrent duplicate* case properly, run the test:
 ```cmd
-mvnw.cmd test -Dtest=IdempotencyConcurrencyTest#singlePacketDeliveredByThreeBridgesSettlesExactlyOnce
+.\mvnw.cmd test -Dtest=IdempotencyConcurrencyTest#singlePacketDeliveredByThreeBridgesSettlesExactlyOnce
 ```
 
 This test creates one packet, fires 3 threads at `BridgeIngestionService.ingest()` simultaneously, and verifies that exactly one settles, two are dropped as duplicates, and the sender is debited exactly once.
@@ -252,7 +252,7 @@ upi-offline-mesh/
 ├── README.md                                this file
 └── src/main/
     ├── resources/
-    │   ├── application.properties           H2 in-memory DB, port 8080, TTLs
+    │   ├── application.properties           H2 in-memory DB, port 8081, TTLs
     │   └── templates/dashboard.html         The interactive demo UI
     └── java/com/demo/upimesh/
         ├── UpiMeshApplication.java          Spring Boot main class
@@ -340,7 +340,7 @@ Response:
 
 Run all tests:
 ```
-mvnw.cmd test
+.\mvnw.cmd test
 ```
 
 The three included tests:
@@ -390,16 +390,14 @@ For a college / portfolio project: name the concept honestly as **"mesh-routed d
 
 **`java: command not found`** — Install JDK 17+. On Windows, `winget install EclipseAdoptium.Temurin.17.JDK` or download from adoptium.net.
 
-**Port 8080 already in use** — Change `server.port` in `application.properties`.
+**Port 8081 already in use** — Change `server.port` in `application.properties`.
 
 **First `mvnw.cmd` run hangs for a long time** — It's downloading Maven (~10 MB) then dependencies (~80 MB). Give it 2–3 minutes on a normal connection. After that, startup is ~5 seconds.
 
-**`mvnw.cmd : The term 'mvnw.cmd' is not recognized`** — On PowerShell you need to prefix with `.\`: `.\mvnw.cmd spring-boot:run`.
+**`mvnw.cmd : The term 'mvnw.cmd' is not recognized`** — On PowerShell you need to prefix with `.\`: `.\.\mvnw.cmd spring-boot:run`.
 
 **Tests fail intermittently** — The concurrency test is timing-sensitive. If it ever flakes, run it 3x; if it consistently fails on your hardware, file the actual failure output.
 
 ---
 
-## License
 
-Demo code, no license. Use it however you want for learning.
