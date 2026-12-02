@@ -34,11 +34,20 @@ public class DemoService {
     @PostConstruct
     public void seedAccounts() {
         if (accounts.count() == 0) {
-            accounts.save(new Account("alice@demo", "Alice",   new BigDecimal("5000.00")));
-            accounts.save(new Account("bob@demo",   "Bob",     new BigDecimal("1000.00")));
-            accounts.save(new Account("carol@demo", "Carol",   new BigDecimal("2500.00")));
-            accounts.save(new Account("dave@demo",  "Dave",    new BigDecimal("500.00")));
-            log.info("Seeded 4 demo accounts");
+
+            accounts.save(new Account(
+                    "anurag@demo", "Anurag", new BigDecimal("5000.00")));
+
+            accounts.save(new Account(
+                    "ajay@demo", "Ajay", new BigDecimal("1000.00")));
+
+            accounts.save(new Account(
+                    "vijay@demo", "Vijay", new BigDecimal("2500.00")));
+
+            accounts.save(new Account(
+                    "abhishek@demo", "Abhishek", new BigDecimal("500.00")));
+
+            log.info("Seeded 4 Indian demo accounts");
         }
     }
 

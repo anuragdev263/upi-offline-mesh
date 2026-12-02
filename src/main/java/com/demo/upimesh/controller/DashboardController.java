@@ -1,13 +1,13 @@
-package com.demo.upimesh.controller;
+    package com.demo.upimesh.controller;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
+    import org.springframework.stereotype.Controller;
+    import org.springframework.web.bind.annotation.GetMapping;
 
-@Controller
-public class DashboardController {
+    @Controller
+    public class DashboardController {
 
-    @GetMapping("/")
-    public String home() {
-        return "dashboard";
+        @GetMapping("/")
+        public String home() {
+            return "dashboard";
+        }
     }
-}
